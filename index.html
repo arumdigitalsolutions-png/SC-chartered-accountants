@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SC Chartered Accountant — Services Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --surface: #ffffff;
+      --ink: #1e1b18;
+      --muted: #635b53;
+      --border: #e5ddd2;
+      --taupe: #7b6658;
+      --taupe-soft: #f2ece6;
+      --stone: #8f8a84;
+      --shadow: 0 10px 28px rgba(30, 27, 24, 0.06);
+      --shadow-hover: 0 18px 40px rgba(30, 27, 24, 0.11);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 110px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--ink);
+      color: #f8f5f0;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    header.hero {
+      padding: 40px 0 24px;
+      text-align: center;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 20px 8px 8px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--taupe);
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 20px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .trust-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .trust-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--taupe);
+      background: var(--taupe-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* Filter Tabs */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 32px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--taupe);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Services Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+      margin-bottom: 52px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .category-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--taupe);
+      background: var(--taupe-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .quote-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .scope-list {
+      list-style: none;
+      font-size: 0.82rem;
+      color: var(--ink);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .scope-list li::before {
+      content: "• ";
+      color: var(--taupe);
+      font-weight: 700;
+    }
+
+    .action-area {
+      margin-top: auto;
+    }
+
+    .btn-add {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-add:hover {
+      background: var(--taupe);
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--taupe-soft);
+      border: 1.5px solid var(--taupe);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-readout {
+      flex: 1;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Contact / Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .contact-line {
+      margin-top: 6px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Fixed Bottom Oval Request Bubble */
+    .floating-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .order-bubble {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: min(340px, 100%);
+      max-width: 520px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 36px rgba(30, 27, 24, 0.28);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .order-bubble:hover {
+      transform: translateY(-2px);
+      background: #2c2723;
+    }
+
+    .bubble-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .bubble-count {
+      background: var(--taupe);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .bubble-cta {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 27, 24, 0.54);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .req-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .req-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 22px 12px;
+      font-size: 0.9rem;
+    }
+
+    .req-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .req-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .req-cat {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .mini-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .mini-qty button {
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-send {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn-send:hover {
+      background: var(--taupe);
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(40px);
+      background: var(--taupe);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">SC Chartered Accountant &bull; Accounting, Tax &amp; Compliance</div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="brand-lockup">
+        <img src="IMG_4610.jpg" alt="SC Chartered Accountant logo" class="brand-logo" />
+        <div>
+          <div class="brand-sub">Chartered Accounting Practice</div>
+          <div class="brand-name">SC Chartered Accountant</div>
+        </div>
+      </div>
+      <h1>Financial Clarity &amp; Seamless Compliance</h1>
+      <p>Practical tax, audit, bookkeeping, and corporate registration support for individuals, growing businesses, and regulated practices.</p>
+      <div class="trust-strip">
+        <span class="trust-pill">SARS &amp; Tax Support</span>
+        <span class="trust-pill">Audits &amp; Independent Reviews</span>
+        <span class="trust-pill">Quick Turnaround</span>
+      </div>
+    </header>
+
+    <div class="filters" role="tablist" aria-label="Filter services">
+      <button class="filter-btn active" data-filter="all">All Services</button>
+      <button class="filter-btn" data-filter="tax">Tax &amp; SARS</button>
+      <button class="filter-btn" data-filter="audit">Accounting &amp; Audit</button>
+      <button class="filter-btn" data-filter="corporate">Payroll &amp; Registrations</button>
+    </div>
+
+    <main class="grid" id="servicesGrid">
+      <!-- 1. Tax & SARS -->
+      <article class="card" data-id="tax-sars" data-category="tax" data-name="Tax Planning, VAT & SARS e-Filing">
+        <div class="card-top">
+          <span class="category-tag">Tax &amp; SARS</span>
+          <span class="quote-badge">Tailored Quote</span>
+        </div>
+        <h2 class="title">Tax &amp; SARS Compliance</h2>
+        <p class="desc">Stay compliant and avoid penalties with structured tax planning and accurate submissions.</p>
+        <ul class="scope-list">
+          <li>Personal &amp; business income tax</li>
+          <li>VAT calculations &amp; submissions</li>
+          <li>SARS e-Filing &amp; tax advice</li>
+        </ul>
+        <div class="action-area"></div>
+      </article>
+
+      <!-- 2. Financial Statements & Bookkeeping -->
+      <article class="card" data-id="bookkeeping-fs" data-category="audit" data-name="Financial Statements & Bookkeeping">
+        <div class="card-top">
+          <span class="category-tag">Accounting</span>
+          <span class="quote-badge">Tailored Quote</span>
+        </div>
+        <h2 class="title">Bookkeeping &amp; Financials</h2>
+        <p class="desc">Clean, reliable records that keep your operations organized and funding-ready.</p>
+        <ul class="scope-list">
+          <li>Monthly bookkeeping &amp; reconciliations</li>
+          <li>Annual financial statements</li>
+          <li>Financial clarity for business growth</li>
+        </ul>
+        <div class="action-area"></div>
+      </article>
+
+      <!-- 3. Audits & Independent Reviews -->
+      <article class="card" data-id="audits-reviews" data-category="audit" data-name="Audits & Independent Reviews">
+        <div class="card-top">
+          <span class="category-tag">Audit &amp; Review</span>
+          <span class="quote-badge">Tailored Quote</span>
+        </div>
+        <h2 class="title">Audits &amp; Reviews</h2>
+        <p class="desc">Internal and external assurance, independent reviews, and industry-specific audits.</p>
+        <ul class="scope-list">
+          <li>Internal &amp; external audits</li>
+          <li>Independent reviews</li>
+          <li>LPC trust &amp; PPRA audit support</li>
+        </ul>
+        <div class="action-area"></div>
+      </article>
+
+      <!-- 4. Payroll, CIPC, BBBEE & CIBD -->
+      <article class="card" data-id="payroll-reg" data-category="corporate" data-name="Payroll, CIPC, BBBEE & CIBD Services">
+        <div class="card-top">
+          <span class="category-tag">Corporate</span>
+          <span class="quote-badge">Tailored Quote</span>
+        </div>
+        <h2 class="title">Payroll &amp; Registrations</h2>
+        <p class="desc">End-to-end setup and ongoing administration so your business stays properly registered.</p>
+        <ul class="scope-list">
+          <li>Payroll administration</li>
+          <li>Company registration &amp; CIPC services</li>
+          <li>BBBEE &amp; CIBD registration support</li>
+        </ul>
+        <div class="action-area"></div>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div>SC Chartered Accountant &bull; Johannesburg &amp; City of Tshwane</div>
+      <div class="contact-line">WhatsApp: 079 1455 774 &bull; Alt: +27 71 502 7486 &bull; chester.seshoka@gmail.com</div>
+    </div>
+  </footer>
+
+  <!-- Fixed Bottom Oval Request Bubble -->
+  <div class="floating-wrap">
+    <button type="button" class="order-bubble" id="openReqBtn" aria-label="Review selected services">
+      <span class="bubble-left">
+        <span>Service Request</span>
+        <span class="bubble-count" id="bubbleCount">0</span>
+      </span>
+      <span class="bubble-cta">Request Quote</span>
+    </button>
+  </div>
+
+  <!-- Request Summary Modal -->
+  <div class="modal-backdrop" id="reqModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="reqModalTitle">
+      <div class="modal-head">
+        <h3 id="reqModalTitle">Selected Services</h3>
+        <button type="button" class="close-btn" id="closeReqBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="req-items" id="reqItemsContainer"></div>
+
+      <div class="modal-actions">
+        <a class="btn-send" id="whatsappReqBtn" href="#" target="_blank" rel="noopener">Send Request on WhatsApp</a>
+        <button type="button" class="btn-copy" id="copyReqBtn">Copy Service Request</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated</div>
+
+  <script>
+    const WHATSAPP_NUMBER = "27791455774";
+    const selectedServices = new Map();
+
+    const toast = document.getElementById("toast");
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function renderCardAction(card) {
+      const area = card.querySelector(".action-area");
+      const id = card.dataset.id;
+      const name = card.dataset.name;
+      const category = card.querySelector(".category-tag").textContent.trim();
+      const existing = selectedServices.get(id);
+
+      if (!existing || existing.qty <= 0) {
+        area.innerHTML = `<button type="button" class="btn-add">Add to Request</button>`;
+        area.querySelector(".btn-add").addEventListener("click", () => {
+          selectedServices.set(id, { id, name, category, qty: 1 });
+          syncAllUI();
+          showToast(`Added ${name}`);
+        });
+      } else {
+        area.innerHTML = `
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn dec-btn" aria-label="Remove one">&minus;</button>
+            <span class="qty-readout">${existing.qty} selected</span>
+            <button type="button" class="qty-btn inc-btn" aria-label="Add one">+</button>
+          </div>
+        `;
+        area.querySelector(".dec-btn").addEventListener("click", () => updateQty(id, existing.qty - 1));
+        area.querySelector(".inc-btn").addEventListener("click", () => updateQty(id, existing.qty + 1));
+      }
+    }
+
+    function updateQty(id, newQty) {
+      const item = selectedServices.get(id);
+      if (!item) return;
+      if (newQty <= 0) {
+        selectedServices.delete(id);
+      } else {
+        item.qty = newQty;
+        selectedServices.set(id, item);
+      }
+      syncAllUI();
+    }
+
+    function buildRequestMessage() {
+      if (selectedServices.size === 0) {
+        return "Hi SC Chartered Accountant! I would like to enquire about your accounting, tax, and compliance services.";
+      }
+      const lines = ["Hi SC Chartered Accountant! I would like a quote/consultation for:", ""];
+      selectedServices.forEach((item) => {
+        lines.push(`• ${item.name} (${item.qty})`);
+      });
+      return lines.join("\n");
+    }
+
+    function syncBubbleAndModal() {
+      let totalSelected = 0;
+      selectedServices.forEach((item) => {
+        totalSelected += item.qty;
+      });
+      document.getElementById("bubbleCount").textContent = totalSelected;
+
+      const container = document.getElementById("reqItemsContainer");
+      if (selectedServices.size === 0) {
+        container.innerHTML = `<div class="req-empty">No services selected yet. Tap "Add to Request" on any card to build your list.</div>`;
+      } else {
+        container.innerHTML = Array.from(selectedServices.values())
+          .map(
+            (item) => `
+          <div class="req-row" data-id="${item.id}">
+            <div>
+              <div class="req-title">${item.name}</div>
+              <div class="req-cat">${item.category}</div>
+            </div>
+            <div class="mini-qty">
+              <button type="button" class="m-dec" aria-label="Decrease">&minus;</button>
+              <span>${item.qty}</span>
+              <button type="button" class="m-inc" aria-label="Increase">+</button>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+
+        container.querySelectorAll(".m-dec").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.closest(".req-row").dataset.id;
+            const cur = selectedServices.get(id);
+            if (cur) updateQty(id, cur.qty - 1);
+          });
+        });
+
+        container.querySelectorAll(".m-inc").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.closest(".req-row").dataset.id;
+            const cur = selectedServices.get(id);
+            if (cur) updateQty(id, cur.qty + 1);
+          });
+        });
+      }
+
+      document.getElementById("whatsappReqBtn").href =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildRequestMessage())}`;
+    }
+
+    function syncAllUI() {
+      document.querySelectorAll(".card").forEach(renderCardAction);
+      syncBubbleAndModal();
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".card").forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    const reqModal = document.getElementById("reqModal");
+    document.getElementById("openReqBtn").addEventListener("click", () => {
+      reqModal.classList.add("open");
+      reqModal.setAttribute("aria-hidden", "false");
+    });
+
+    function closeReqModal() {
+      reqModal.classList.remove("open");
+      reqModal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("closeReqBtn").addEventListener("click", closeReqModal);
+    reqModal.addEventListener("click", (e) => {
+      if (e.target === reqModal) closeReqModal();
+    });
+
+    document.getElementById("copyReqBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildRequestMessage());
+        showToast("Service request copied");
+      } catch {
+        showToast("Tap Send Request on WhatsApp");
+      }
+    });
+
+    syncAllUI();
+  </script>
+</body>
+</html>
